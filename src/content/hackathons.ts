@@ -80,6 +80,7 @@ export const hackathonProjects = [
     limitations:
       "The dataset showed only a weak relationship between metro distance and price. Other factors vary by neighbourhood, so distance alone cannot explain a price difference.",
     repo: "https://github.com/hanamaraddi9620adi/BangaloreHousePricePrediction",
+    demo: "https://bangalore-house-price-prediction-silk.vercel.app/",
     art: "housing",
   },
   {

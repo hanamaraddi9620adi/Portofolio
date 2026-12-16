@@ -1,9 +1,20 @@
 import Link from "next/link";
 import { profile } from "@/content/profile";
-import { hackathonProjects } from "@/content/hackathons";
+import { projects } from "@/content/projects";
+import styles from "./resume.module.css";
 
 export const metadata = { title: "Resume" };
 const file = "/resume/hanamaraddi-kanakannavar.pdf";
+const resumeSlugs = [
+  "bangalore-house-prices",
+  "satyaseal",
+  "swinglens",
+  "launchloop-ai",
+  "employee-management",
+  "navia",
+  "phishshield-ai",
+  "crypto-profit-calculator",
+];
 
 export default function Resume() {
   return (
@@ -32,15 +43,66 @@ export default function Resume() {
           Open PDF ↗
         </a>
       </div>
-      <div className="more-projects">
-        {hackathonProjects.map((p) => (
-          <Link key={p.slug} href={`/projects/${p.slug}`}>
-            <span className="micro">{p.event.date}</span>
-            <h3>{p.title}</h3>
-            <span>{p.status} ↗</span>
-          </Link>
-        ))}
-      </div>
+      <section className={styles.list} aria-labelledby="resume-projects">
+        <h2 id="resume-projects">Project links</h2>
+        {resumeSlugs.map((slug) => {
+          const p = projects.find((project) => project.slug === slug);
+          if (!p) return null;
+          const path = `/projects/${slug}`;
+          return (
+            <article key={slug} className={styles.project}>
+              <div>
+                <h3>
+                  <Link href={path}>{p.title}</Link>
+                </h3>
+                <p>
+                  {p.status}
+                  {p.event && ` · ${p.event.date}`}
+                </p>
+              </div>
+              <div className={styles.links}>
+                <Link href={path} aria-label={`${p.title} case study`}>
+                  Case study
+                </Link>
+                {p.repo && (
+                  <a
+                    href={p.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-event="github_click"
+                    aria-label={`${p.title} on GitHub`}
+                  >
+                    GitHub ↗
+                  </a>
+                )}
+                {p.demo && (
+                  <a
+                    href={p.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${p.title} live app`}
+                  >
+                    Live app ↗
+                  </a>
+                )}
+                {p.example && (
+                  <a
+                    href={p.example}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${p.title} demo`}
+                  >
+                    Demo ↗
+                  </a>
+                )}
+                {p.video && (
+                  <Link href={`${path}#walkthrough`}>Walkthrough</Link>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </section>
       <div className="hero-social">
         <a href={profile.linkedin} data-event="linkedin_click">
           LinkedIn ↗
