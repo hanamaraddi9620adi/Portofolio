@@ -27,29 +27,17 @@ export function HeroPortrait() {
   }
   return (
     <div className="hero-portrait" onPointerMove={move} onPointerLeave={reset}>
-      <div className="portrait-orbit" aria-hidden="true" />
       <div className="portrait-card" ref={card}>
         <div className="portrait-image">
           <Image
             src={photos[0].src}
             alt={photos[0].alt}
             fill
-            sizes="(max-width: 700px) 80vw, (max-width: 1000px) 36vw, 380px"
+            sizes="(max-width: 700px) 62vw, (max-width: 1000px) 36vw, 365px"
             preload
           />
         </div>
-        <div className="portrait-signature">
-          <span className="micro">THE PERSON BEHIND THE CODE</span>
-          <strong>
-            Hanamaraddi<span className="accent">.</span>
-          </strong>
-          <span className="portrait-discipline">AI & Data Science · BMSCE</span>
-        </div>
-        <span className="portrait-corner" aria-hidden="true">
-          ↗
-        </span>
       </div>
-      <span className="portrait-index micro">01 / A MIND IN THE MAKING</span>
     </div>
   );
 }
@@ -98,9 +86,6 @@ export function PhotoGallery() {
           </button>
         ))}
       </div>
-      <p className="photo-footnote">
-        A few frames from the person behind the projects.
-      </p>
     </div>
   );
 }

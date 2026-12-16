@@ -1,3 +1,4 @@
+import { EventGallery } from "@/components/event-gallery";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { projects } from "@/content/projects";
@@ -25,10 +26,12 @@ export default async function Project({
   if (!p) notFound();
   return (
     <main id="main" className="page-shell">
-      <Link className="back-link" href="/#work">
-        ← Back to selected work
+      <Link className="back-link" href={p.event ? "/#hackathons" : "/#work"}>
+        ← Back to {p.event ? "hackathons" : "projects"}
       </Link>
-      <p className="eyebrow">{p.category} / CASE STUDY</p>
+      <p className="eyebrow">
+        {p.event ? p.status : p.category + " / CASE STUDY"}
+      </p>
       <h1>{p.title}</h1>
       <p className="case-intro">{p.summary}</p>
       <div className="tags">
@@ -36,7 +39,7 @@ export default async function Project({
           <span key={s}>{s}</span>
         ))}
       </div>
-      {(p.demo || p.video) && (
+      {(p.demo || p.video || p.repo) && (
         <div className="hero-actions project-actions">
           {p.demo && (
             <a
@@ -48,6 +51,27 @@ export default async function Project({
               Open live app ↗
             </a>
           )}
+          {p.example && (
+            <a
+              className="button outline"
+              href={p.example}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              See the SwingLens run ↗
+            </a>
+          )}
+          {p.repo && (
+            <a
+              className={p.demo ? "button outline" : "button primary"}
+              href={p.repo}
+              data-event="github_click"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View on GitHub ↗
+            </a>
+          )}
           {p.video && (
             <a className="button outline" href="#walkthrough">
               Watch walkthrough ↓
@@ -56,7 +80,20 @@ export default async function Project({
         </div>
       )}
       <div className="case-banner">
-        <ProjectArt kind={p.art} image={p.image} />
+        {p.event ? (
+          <>
+            <EventGallery name={p.event.name} media={p.event.media} />
+            <div className="case-event">
+              <strong>
+                {p.event.name} · {p.event.hours} hours
+              </strong>
+              <span>{p.event.date}</span>
+              <span>{p.event.venue}</span>
+            </div>
+          </>
+        ) : (
+          <ProjectArt kind={p.art} image={p.image} />
+        )}
       </div>
       {p.video && (
         <section
@@ -106,7 +143,7 @@ export default async function Project({
             <p>{p.objective}</p>
           </section>
           <section>
-            <h2>What I built</h2>
+            <h2>What {p.event ? "we" : "I"} built</h2>
             <p>{p.built}</p>
           </section>
           <section>
@@ -114,7 +151,11 @@ export default async function Project({
             <p>{p.contribution}</p>
           </section>
           <section>
-            <h2>Inside the implementation</h2>
+            <h2>
+              {p.slug === "phishshield-ai"
+                ? "The presentation"
+                : "How it works"}
+            </h2>
             <ul>
               {p.details.map((d) => (
                 <li key={d}>{d}</li>
@@ -124,21 +165,6 @@ export default async function Project({
           <section>
             <h2>Results & observations</h2>
             <p>{p.results}</p>
-            {p.slug === "bangalore-house-prices" && (
-              <div className="metric">
-                <p>LINEAR REGRESSION · COEFFICIENT OF DETERMINATION</p>
-                <strong>
-                  0.6323 <small>R²</small>
-                </strong>
-                <div className="metric-track">
-                  <span />
-                </div>
-                <p>
-                  Verified score from the supplied profile. Not an accuracy
-                  percentage.
-                </p>
-              </div>
-            )}
           </section>
           <section>
             <h2>What to keep in mind</h2>
@@ -155,33 +181,12 @@ export default async function Project({
               <span key={a}>{a}</span>
             ))}
           </div>
-          {p.repo ? (
-            <a className="button" href={p.repo} data-event="github_click">
-              View source on GitHub ↗
-            </a>
-          ) : (
-            <p>Source link not available yet.</p>
+          {p.event && (
+            <Link className="text-link" href="/#hackathons">
+              More hackathons ↗
+            </Link>
           )}
-          {p.demo && (
-            <a
-              className="button"
-              href={p.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Live demo ↗
-            </a>
-          )}
-          {p.video && (
-            <a className="button" href="#walkthrough">
-              Watch walkthrough ↓
-            </a>
-          )}
-          <p style={{ marginTop: 24 }}>
-            {p.image
-              ? "Project image captured from the supplied product recording."
-              : "Technical artwork is an original conceptual illustration, not a screenshot or measured project output."}
-          </p>
+          {p.image && <p>Screenshot from my product walkthrough.</p>}
         </aside>
       </div>
       <Link className="text-link" href="/#contact" data-event="contact_click">

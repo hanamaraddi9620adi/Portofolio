@@ -18,10 +18,11 @@ export const metadata: Metadata = {
     template: "%s — Hanamaraddi Kanakannavar",
   },
   description:
-    "AI & Data Science undergraduate at BMSCE, Bengaluru. Building practical machine learning, data analysis and software projects.",
+    "Hanamaraddi Kanakannavar, AI & Data Science student at BMSCE. Explore the Dataverse winning housing dashboard, SatyaSeal and other projects.",
   openGraph: {
     title: "Hanamaraddi Kanakannavar",
-    description: "Turning data, models, and code into useful applications.",
+    description:
+      "Dataverse winner and Neural Nexus runner-up. Machine learning and software projects from Bengaluru.",
     type: "website",
   },
   twitter: { card: "summary_large_image" },
@@ -46,7 +47,7 @@ export default function RootLayout({
             <Link className="brand" href="/">
               hk<span>.</span>
             </Link>
-            <p>Curiosity → code → something useful.</p>
+            <p>AI & Data Science · Bengaluru, India</p>
           </div>
           <div className="footer-links">
             <a href={profile.github} data-event="github_click">

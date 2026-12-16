@@ -1,2 +1,4 @@
-Add your actual resume as hanamaraddi-kanakannavar.pdf in this directory, then rebuild.
-The resume page only exposes a download when the file exists. No resume was fabricated.
+# Resume
+
+The portfolio serves the one-page public resume at /resume/hanamaraddi-kanakannavar.pdf.
+Keep both the download and the text summary on /resume current when replacing it.

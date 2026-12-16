@@ -22,6 +22,8 @@ export const skills = [
       "Data preprocessing",
       "Linear Regression",
       "Random Forest",
+      "XGBoost",
+      "Streamlit",
       "MAE · RMSE · R²",
     ],
   },
@@ -31,6 +33,7 @@ export const skills = [
     items: [
       "Java",
       "Spring Boot",
+      "FastAPI",
       "Spring Data JPA",
       "Hibernate",
       "REST APIs",

@@ -87,25 +87,27 @@ export function AnalyticsConsent() {
       {choice === null && (
         <aside className="consent" aria-label="Analytics preference">
           <div>
-            <strong>A little insight. Only with your permission.</strong>
             <p>
-              Allow anonymous page and click counts? No fingerprints or IP
-              storage. <Link href="/privacy">Details</Link> Want to introduce
-              yourself?{" "}
-              <Link href="/guestbook">Leave a professional visit</Link>.
+              Allow anonymous page and click counts?{" "}
+              <Link href="/privacy">Privacy details</Link>
             </p>
           </div>
           <div className="consent-actions">
             <button onClick={() => choose("no")}>Decline</button>
-            <button className="button small" onClick={() => choose("yes")}>
+            <button
+              className="button small primary"
+              onClick={() => choose("yes")}
+            >
               Allow analytics
             </button>
           </div>
         </aside>
       )}
-      <button className="privacy-control" onClick={() => setChoice(null)}>
-        Privacy settings
-      </button>
+      {(choice === "yes" || choice === "no") && (
+        <button className="privacy-control" onClick={() => setChoice(null)}>
+          Privacy settings
+        </button>
+      )}
     </>
   );
 }

@@ -1,134 +1,138 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Code2, MapPin, Trophy } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Code2,
+  MapPin,
+  Trophy,
+  Medal,
+  GraduationCap,
+  Download,
+} from "lucide-react";
 import { profile, skills } from "@/content/profile";
-import { projects, repositoryNotes } from "@/content/projects";
+import { otherProjects as projects, repositoryNotes } from "@/content/projects";
+import { Hackathons } from "@/components/hackathons";
 import { Terrain } from "@/components/terrain";
 import { ProjectArt } from "@/components/project-art";
 import { PublicForm } from "@/components/forms";
 import { HeroPortrait, PhotoGallery } from "@/components/portrait";
 export default function Home() {
+  const [featured, ...more] = projects;
   return (
     <main id="main">
-      <section className="hero hero-with-portrait">
-        <div className="hero-top micro">
-          <span>
-            <i className="status-dot" /> OPEN TO ML & DATA INTERNSHIPS
-          </span>
-          <span>
-            <MapPin size={12} /> BENGALURU, INDIA
-          </span>
-        </div>
-        <div className="hero-copy">
-          <p className="eyebrow">AI & DATA SCIENCE / ENGINEERING WITH INTENT</p>
-          <h1>
-            Turning data
-            <br />
-            into <span className="serif">possibility.</span>
-          </h1>
-          <p className="hero-description">
-            I’m Hanamaraddi, an AI & Data Science undergraduate turning data,
-            models, and code into useful applications.
-          </p>
-          <div className="hero-actions">
-            <Link className="button primary" href="#work">
-              Explore my work <ArrowDown size={17} />
-            </Link>
-            <Link className="button outline" href="/resume">
-              Download resume <ArrowUpRight size={17} />
-            </Link>
-          </div>
-          <div className="hero-social">
-            <a href={profile.linkedin} data-event="linkedin_click">
-              Connect on LinkedIn <ArrowUpRight size={13} />
-            </a>
-            <a href={profile.github} data-event="github_click">
-              <Code2 size={15} /> GitHub
-            </a>
-          </div>
-        </div>
+      <section className="hero" aria-labelledby="hero-name">
         <div className="hero-art">
           <Terrain />
-          <span className="scene-caption micro">
-            FIG. 01 — A LANDSCAPE OF POSSIBILITIES
-          </span>
-          <span className="scene-axis micro">INPUT → INSIGHT</span>
+        </div>
+        <div className="hero-copy">
+          <p className="availability">
+            <i className="status-dot" /> Open to ML & data internships
+          </p>
+          <h1 id="hero-name">
+            Hanamaraddi
+            <br />
+            <span className="serif">Kanakannavar.</span>
+          </h1>
+          <p className="hero-description">
+            I study AI & Data Science at BMS College of Engineering. My projects
+            range from predicting Bengaluru home prices to spotting altered
+            grades on printed certificates.
+          </p>
+          <div className="hero-actions">
+            <Link className="button primary" href="#hackathons">
+              Explore my work <ArrowDown size={17} />
+            </Link>
+            <a
+              className="button outline"
+              href="/resume/hanamaraddi-kanakannavar.pdf"
+              download
+              data-event="resume_download"
+            >
+              Download resume <Download size={16} />
+            </a>
+          </div>
+          <div className="hero-social">
+            <a href={profile.github} data-event="github_click">
+              <Code2 size={16} /> GitHub
+            </a>
+            <a href={profile.linkedin} data-event="linkedin_click">
+              LinkedIn <ArrowUpRight size={15} />
+            </a>
+            <span>
+              <MapPin size={14} />
+              {profile.location}
+            </span>
+          </div>
         </div>
         <HeroPortrait />
-        <div className="hero-bottom">
-          <span className="micro">STUDENT BY TITLE. BUILDER BY INSTINCT.</span>
-          <a href="#work" className="micro">
-            SCROLL TO EXPLORE <ArrowDown size={14} />
-          </a>
-        </div>
       </section>
       <div className="credentials">
-        <div>
-          <Trophy size={19} />
+        <Link href="/projects/bangalore-house-prices">
+          <Trophy className="gold" size={24} />
           <span>
-            <strong>DataVerse AI 2026</strong>
-            <small>Winning team · PRIME</small>
+            <strong>Dataverse winner</strong>
+            <small>Team PRIME · BMSCE</small>
           </span>
-        </div>
-        <div>
-          <strong className="credential-number">
-            9.1<span>/10</span>
-          </strong>
+          <ArrowUpRight size={16} />
+        </Link>
+        <Link href="/projects/satyaseal">
+          <Medal className="silver" size={25} />
           <span>
-            BMSCE
-            <br />
-            <small>Current CGPA</small>
+            <strong>Neural Nexus runner-up</strong>
+            <small>SatyaSeal · Document verification</small>
           </span>
-        </div>
-        <div>
-          <strong className="credential-number">2029</strong>
+          <ArrowUpRight size={16} />
+        </Link>
+        <Link href="#education">
+          <GraduationCap className="accent" size={26} />
           <span>
-            BE, AI & Data Science
-            <br />
-            <small>Expected graduation</small>
+            <strong>9.1 / 10 CGPA</strong>
+            <small>BE in AI & Data Science · 2029</small>
           </span>
-        </div>
+          <ArrowUpRight size={16} />
+        </Link>
       </div>
+      <Hackathons />
       <section className="section" id="work">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">01 / SELECTED WORK</p>
+            <p className="eyebrow">02 / SELECTED WORK</p>
             <h2>
-              Built to <span className="serif">figure things out.</span>
+              More <span className="serif">projects.</span>
             </h2>
           </div>
-          <p>
-            Practical problems. Thoughtful experiments.
-            <br />A growing body of work.
-          </p>
+          <a
+            className="text-link"
+            href={profile.github}
+            data-event="github_click"
+          >
+            All repositories <ArrowUpRight size={16} />
+          </a>
         </div>
         <div className="projects-grid">
-          {projects.slice(0, 3).map((p, i) => (
-            <Link
-              href={`/projects/${p.slug}`}
-              key={p.slug}
-              className={`project-card ${i === 0 ? "featured" : ""}`}
-            >
-              <ProjectArt kind={p.art} image={p.image} />
-              <div className="project-info">
-                <div className="micro project-category">
-                  <span>
-                    {String(i + 1).padStart(2, "0")} / {p.category}
-                  </span>
-                  <ArrowUpRight size={22} />
-                </div>
-                <h3>{p.title}</h3>
-                <p>{p.summary}</p>
-                <div className="tags">
-                  {p.stack.map((s) => (
-                    <span key={s}>{s}</span>
-                  ))}
-                </div>
+          <Link
+            href={`/projects/${featured.slug}`}
+
+            className="project-card featured"
+          >
+            <ProjectArt kind={featured.art} image={featured.image} />
+            <div className="project-info">
+              <div className="micro project-category">
+                <span>{featured.category}</span>
+                <ArrowUpRight size={22} />
               </div>
-            </Link>
-          ))}
+              <h3>{featured.title}</h3>
+              <p>{featured.summary}</p>
+              <div className="tags">
+                {featured.stack.map((s) => (
+                  <span key={s}>{s}</span>
+                ))}
+              </div>
+            </div>
+          </Link>
         </div>
         <div className="more-projects">
-          {projects.slice(3).map((p) => (
+          {more.map((p) => (
             <Link href={`/projects/${p.slug}`} key={p.slug}>
               <span className="micro">{p.category}</span>
               <h3>{p.title}</h3>
@@ -157,29 +161,31 @@ export default function Home() {
       </section>
       <section className="section about" id="about">
         <div>
-          <p className="eyebrow">02 / THE PERSON BEHIND THE PROJECTS</p>
+          <p className="eyebrow">03 / ABOUT ME</p>
           <PhotoGallery />
         </div>
         <div>
           <h2>
-            Curiosity is the start.
-            <br />
-            <span className="serif">Building is the answer.</span>
+            Learning by <span className="serif">building.</span>
           </h2>
           <p className="large-copy">
-            I like the point where an idea becomes something you can actually
-            use.
+            I’m most curious about what happens after a model makes a
+            prediction.
           </p>
           <p>
-            I’m pursuing Artificial Intelligence and Data Science at BMS College
-            of Engineering, Bengaluru. My work spans predictive analytics,
-            financial research tools, backend systems and AI-powered
-            applications.
+            At Dataverse, our team had ten hours to turn Bengaluru housing data
+            into a price estimator. Then the organisers added a question. How
+            much did access to the metro matter?
           </p>
           <p>
-            I learn by preparing data, questioning results, connecting systems
-            and iterating. Right now, I’m looking for Machine Learning and Data
-            Analysis internships where I can contribute and keep growing.
+            We added a way to explore distance alongside price. The relationship
+            was weak, and that became part of the story we presented to the
+            judges.
+          </p>
+          <p>
+            I’m looking for an internship in machine learning or data analysis
+            where I can work on both the model and the tools people use to
+            understand it.
           </p>
           <a className="text-link" href="#contact" data-event="contact_click">
             Have an opportunity in mind? <ArrowUpRight size={18} />
@@ -189,18 +195,11 @@ export default function Home() {
       <section className="section" id="expertise">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">03 / MY TOOLKIT</p>
+            <p className="eyebrow">04 / TOOLKIT</p>
             <h2>
-              From exploration
-              <br />
-              to <span className="serif">implementation.</span>
+              Technical <span className="serif">skills.</span>
             </h2>
           </div>
-          <p>
-            Tools I’ve used and concepts I’m developing.
-            <br />
-            Always a work in progress.
-          </p>
         </div>
         <div className="skill-grid">
           {skills.map((s) => (
@@ -216,22 +215,12 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <section className="section education">
+      <section className="section education" id="education">
         <div>
-          <p className="eyebrow">04 / FOUNDATIONS & MILESTONES</p>
+          <p className="eyebrow">05 / EDUCATION</p>
           <h2>
-            Learning with
-            <br />
-            <span className="serif">momentum.</span>
+            Academic <span className="serif">background.</span>
           </h2>
-          <div className="achievement">
-            <Trophy />
-            <p>
-              <strong>DataVerse AI Datathon 2026</strong>
-              <br />
-              Winning Team PRIME
-            </p>
-          </div>
           <div className="achievement">
             <span className="rank">3256</span>
             <p>KCET Engineering Rank</p>
@@ -259,7 +248,7 @@ export default function Home() {
         </div>
       </section>
       <section className="section experiences">
-        <p className="eyebrow">05 / LEARNING OUTSIDE THE CLASSROOM</p>
+        <p className="eyebrow">ADDITIONAL EXPERIENCE</p>
         <div className="experience-row">
           <span className="micro">21–25 SEP 2026</span>
           <h3>Java Full Stack Skill Lab</h3>
@@ -267,22 +256,18 @@ export default function Home() {
         </div>
         <div className="experience-row">
           <span className="micro">HACKATHON</span>
-          <h3>AMD Developer Hackathon: ACT II</h3>
-          <p>NAVIA · Team project exploring AI-assisted financial analysis.</p>
-        </div>
-        <div className="experience-row">
-          <span className="micro">24 HOURS</span>
-          <h3>Zynex Hackathon</h3>
-          <p>PhishShield AI · Project development and team presentation.</p>
+          <h3>AMD Developer Hackathon ACT II</h3>
+          <p>
+            <Link href="/projects/navia">NAVIA ↗</Link> · Backend development
+            for a financial research assistant.
+          </p>
         </div>
       </section>
       <section className="section contact" id="contact">
         <div>
           <p className="eyebrow">06 / LET’S CONNECT</p>
           <h2>
-            Good things start
-            <br />
-            with a <span className="serif">conversation.</span>
+            Get in <span className="serif">touch.</span>
           </h2>
           <p>
             Have an ML internship, a data problem, or an idea worth exploring?

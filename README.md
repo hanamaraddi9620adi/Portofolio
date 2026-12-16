@@ -1,6 +1,6 @@
 # Hanamaraddi Kanakannavar — Portfolio
 
-Next.js 16 App Router + TypeScript portfolio in E:\Portofolio\Portofolio_codex, with original Three.js terrain, personal photographs, seven project case studies, consented viewer analytics and private two-way conversations.
+Next.js 16 App Router + TypeScript portfolio in E:\Portofolio\Portofolio_codex, with original Three.js terrain, personal photographs, nine project case studies, a hackathon gallery, consented viewer analytics and private two-way conversations.
 
 ## Open locally
 
@@ -35,7 +35,7 @@ Owner traffic is excluded server-side and owner login sets portfolio-exclude=tru
 
 - src/app: public pages, project case studies, private dashboard, inbox and API handlers.
 - src/components: navigation, photos, consent, validated forms, charts and conversation UI.
-- src/content: profile.ts, projects.ts and photos.ts are the main editing points.
+- src/content: profile.ts, hackathons.ts, projects.ts and photos.ts are the main editing points.
 - src/lib: validation, owner authorization, aggregation and server-only data access.
 - src/proxy.ts: early anonymous redirects; every private page/API ALSO verifies the owner on the server.
 - supabase/migrations: schema, privacy boundaries, atomic message writes and retention.
@@ -98,7 +98,7 @@ The runtime dependency audit previously passed. Development lint tooling has an 
 
 ## Assets and limitations
 
-- Add your actual PDF at public/resume/hanamaraddi-kanakannavar.pdf and rebuild. Until then the resume page offers an email request.
+- The one-page resume lives at public/resume/hanamaraddi-kanakannavar.pdf. Keep the /resume page in sync with the downloadable copy.
 - Personal photographs are supplied originals. The card tilt is a photo-depth effect, not a reconstructed 3D face.
 - Unsupported project scores, unverified live demos and financial returns are not published. See docs/CONTENT-SOURCES.md.
 - Owner login expires with the Supabase access token; sign in again after expiry. No long-lived refresh token is persisted. Legacy contact records created before private inboxes must be answered by their supplied email address.

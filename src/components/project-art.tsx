@@ -13,21 +13,13 @@ export function ProjectArt({ kind, image }: { kind: string; image?: string }) {
   return (
     <div className={`project-art ${kind}`} aria-hidden="true">
       <span className="art-label">
-        {kind === "housing"
-          ? "REGRESSION / SPATIAL STUDY"
-          : kind === "navia"
-            ? "NAVIA / SIGNAL EXPLORATION"
-            : kind === "systems"
-              ? "SYSTEM ARCHITECTURE"
-              : "COMPUTATIONAL STUDY"}
+        {kind === "navia"
+          ? "NAVIA / SIGNAL EXPLORATION"
+          : kind === "systems"
+            ? "SYSTEM ARCHITECTURE"
+            : "COMPUTATIONAL STUDY"}
       </span>
-      {kind === "housing" ? (
-        <div className="city">
-          {Array.from({ length: 24 }, (_, i) => (
-            <i key={i} style={{ height: `${35 + ((i * 37) % 110)}px` }} />
-          ))}
-        </div>
-      ) : kind === "systems" ? (
+      {kind === "systems" ? (
         <div className="system-nodes">
           <span>REST</span>
           <i />
@@ -54,11 +46,7 @@ export function ProjectArt({ kind, image }: { kind: string; image?: string }) {
           ))}
         </svg>
       )}
-      <span className="art-corner">
-        {kind === "housing"
-          ? "12.97° N · 77.59° E"
-          : "DATA → LOGIC → INTERFACE"}
-      </span>
+      <span className="art-corner">DATA → LOGIC → INTERFACE</span>
     </div>
   );
 }

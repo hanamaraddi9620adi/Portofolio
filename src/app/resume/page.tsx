@@ -1,73 +1,57 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
+import Link from "next/link";
 import { profile } from "@/content/profile";
+import { hackathonProjects } from "@/content/hackathons";
+
 export const metadata = { title: "Resume" };
+const file = "/resume/hanamaraddi-kanakannavar.pdf";
+
 export default function Resume() {
-  const available = existsSync(
-    path.join(
-      process.cwd(),
-      "public",
-      "resume",
-      "hanamaraddi-kanakannavar.pdf",
-    ),
-  );
   return (
-    <main id="main" className="page-shell">
-      <p className="eyebrow">EXPERIENCE, EDUCATION & PROJECTS</p>
-      <h1>
-        A closer look at
-        <br />
-        <span className="serif">my journey.</span>
-      </h1>
+    <main id="main" className="page-shell resume">
+      <p className="eyebrow">RESUME / AI & DATA SCIENCE</p>
+      <h1>{profile.name}</h1>
       <p className="case-intro">
-        AI & Data Science undergraduate · BMS College of Engineering · 2025–2029
+        BE in Artificial Intelligence & Data Science · BMS College of
+        Engineering, Bengaluru · 2025–2029 · CGPA 9.1/10
       </p>
-      {available ? (
-        <>
-          <a
-            className="button primary"
-            href="/resume/hanamaraddi-kanakannavar.pdf"
-            download
-            data-event="resume_download"
-          >
-            Download resume PDF ↓
-          </a>
-          <div style={{ marginTop: 30 }}>
-            <iframe
-              className="resume-frame"
-              title="Hanamaraddi Kanakannavar resume"
-              src="/resume/hanamaraddi-kanakannavar.pdf"
-            />
-          </div>
-        </>
-      ) : (
-        <div className="notice">
-          <h2 style={{ fontSize: 25 }}>Resume PDF coming soon</h2>
-          <p>
-            The downloadable resume has not been added yet. You can request the
-            latest copy directly.
-          </p>
-          <a
-            className="button"
-            href={`mailto:${profile.email}?subject=Resume%20request`}
-            data-event="contact_click"
-          >
-            Request my resume ↗
-          </a>
-        </div>
-      )}
-      <h2 style={{ fontSize: 28, marginTop: 40 }}>At a glance</h2>
-      <p>
-        Bengaluru, Karnataka, India · CGPA 9.1/10 · DataVerse AI Datathon 2026
-        winning team.
-      </p>
-      <a
-        className="text-link"
-        href={profile.linkedin}
-        data-event="linkedin_click"
-      >
-        Connect on LinkedIn ↗
-      </a>
+      <div className="hero-actions project-actions">
+        <a
+          className="button primary"
+          href={file}
+          download
+          data-event="resume_download"
+        >
+          Download resume PDF ↓
+        </a>
+        <a
+          className="button outline"
+          href={file}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open PDF ↗
+        </a>
+      </div>
+      <div className="more-projects">
+        {hackathonProjects.map((p) => (
+          <Link key={p.slug} href={`/projects/${p.slug}`}>
+            <span className="micro">{p.event.date}</span>
+            <h3>{p.title}</h3>
+            <span>{p.status} ↗</span>
+          </Link>
+        ))}
+      </div>
+      <div className="hero-social">
+        <a href={profile.linkedin} data-event="linkedin_click">
+          LinkedIn ↗
+        </a>
+        <a href={profile.github} data-event="github_click">
+          GitHub ↗
+        </a>
+        <Link href="/#contact" data-event="contact_click">
+          Contact me ↗
+        </Link>
+      </div>
     </main>
   );
 }

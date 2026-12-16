@@ -19,11 +19,11 @@ export default function Image() {
       <div style={{ fontSize: 22, color: "#ef7058", letterSpacing: 5 }}>
         AI & DATA SCIENCE / BENGALURU
       </div>
-      <div style={{ fontSize: 83, marginTop: 45, lineHeight: 1.1 }}>
-        Turning data into possibility.
+      <div style={{ fontSize: 70, marginTop: 45, lineHeight: 1.1 }}>
+        Hanamaraddi Kanakannavar
       </div>
       <div style={{ fontSize: 30, marginTop: 45 }}>
-        Hanamaraddi Kanakannavar
+        Dataverse winner · Neural Nexus runner-up
       </div>
       <div style={{ fontSize: 20, marginTop: 15, color: "#aaa8a2" }}>
         Machine Learning · Data Analysis · Useful Software

@@ -40,3 +40,14 @@ The user subsequently supplied personal photos. The portfolio now uses 100008035
 SwingLens is now a dedicated case study and selected-work card. The user confirmed https://swinglens-cyan.vercel.app/ as the public application URL; it returned HTTP 200 with the SwingLens title and no Vercel login redirect. The initially supplied per-deployment URL redirected to Vercel authentication and is not used as the live-app button.
 
 The user supplied Screen Recording 2026-10-24 123046.mp4. Original size: 527,302,324 bytes. The published H.264/AAC web copy is 11,878,328 bytes at 1280 × 768 and 446.401 seconds, retaining the full timeline and audio. The original remains untouched. The screenshot/poster is captured from the SwingLens interface at 90 seconds. The video is committed as a public portfolio asset with native controls, no autoplay, preload="none", a download link, and a descriptive project overview. No captions or verbatim transcript were supplied or fabricated.
+
+## Hackathon portfolio update, December 2026
+
+The owner supplied the Dataverse win, Neural Nexus runner-up result, ApplyBee participation, dates, team links and event photographs. The earlier profile names Team PRIME and associates Zynex with PhishShield AI. The certificates document participation only. Web copies omit location overlays. Team projects and individual contributions are described separately.
+
+- [Dataverse](https://github.com/hanamaraddi9620adi/BangaloreHousePricePrediction) uses the dashboard source and May 13 commit history. The participation certificate and event photos agree on 2026 despite a stale year in the project README. The earlier R² value refers to the linear baseline only.
+- [SatyaSeal](https://github.com/lochangowda10/Neural-Nexus) credits the initial backend, workspace and test set to the owner based on the December 5 commits. The screenshot comes from the [live app](https://neural-nexus-amber.vercel.app/).
+- [LaunchLoop AI](https://github.com/lochangowda10/applybee) uses the team repository and [public experiment](https://applybee.vercel.app/demo) featuring SwingLens. No individual code ownership or award is attributed.
+- The Zynex banner and certificate confirm May 22–23, 2026, at Cambridge Institute of Technology. No event-specific photos have been reused for another event.
+
+The public PDF resume was assembled from this portfolio, the new project links and the supplied details. It omits private contact numbers.
