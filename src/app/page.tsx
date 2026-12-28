@@ -250,6 +250,11 @@ export default function Home() {
       <section className="section experiences">
         <p className="eyebrow">ADDITIONAL EXPERIENCE</p>
         <div className="experience-row">
+          <span className="micro">DEC 2026</span>
+          <h3>HackerRank Orchestrate</h3>
+          <p>Participated in the 24-hour challenge on campaign performance.</p>
+        </div>
+        <div className="experience-row">
           <span className="micro">21–25 SEP 2026</span>
           <h3>Java Full Stack Skill Lab</h3>
           <p>BMSCE · Angular, Spring Boot, REST APIs, MySQL and Tomcat.</p>
