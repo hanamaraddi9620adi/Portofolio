@@ -72,6 +72,39 @@ export const otherProjects: Project[] = [
     art: "swinglens",
   },
   {
+    slug: "segment-lab",
+    title: "Segment Lab",
+    category: "Data science",
+    summary:
+      "Explore the spending patterns of 440 wholesale customers and see how a new customer would be grouped.",
+    stack: ["Python", "K-Means", "JavaScript"],
+    status: "Interactive study · 440 records",
+    objective:
+      "Can spending alone reveal useful groups of wholesale customers? I left sales channel and region out of the model to test that question.",
+    built:
+      "The dashboard pairs a two-dimensional map with a searchable table. Select a customer to inspect spending or enter six amounts to try a new example.",
+    contribution:
+      "I connected the Python clustering pipeline to a browser predictor and checked that both implementations assigned every source record to the same cluster.",
+    architecture: [
+      "UCI Wholesale Customers",
+      "Log transform and scaling",
+      "K-Means clustering",
+      "Browser prediction",
+    ],
+    details: [
+      "The browser uses the fitted means, scales and centroids exported from Python.",
+      "Each prediction compares the transformed spending values with the two cluster centers.",
+      "The test suite checks all 440 assignments and rejects missing, negative and non-finite inputs.",
+    ],
+    results:
+      "K-Means grouped 252 customers in one cluster and 188 in the other. The silhouette score of 0.2903 suggests that the groups overlap.",
+    limitations:
+      "The groups change with preprocessing. Compare the spending profiles before using either group to guide a decision.",
+    repo: github + "Customer-Segmentation-Using-Unsupervised-Machine-Learning-and-K-Means-Clustering-",
+    demo: "https://segment-lab-customers.vercel.app/",
+    art: "segments",
+  },
+  {
     slug: "navia",
     title: "NAVIA",
     category: "AI applications / Financial analysis",
