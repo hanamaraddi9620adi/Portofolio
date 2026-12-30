@@ -26,7 +26,7 @@ export default function Home() {
         </div>
         <div className="hero-copy">
           <p className="availability">
-            <i className="status-dot" /> Open to ML & data internships
+            <i className="status-dot" /> Open to AI, ML & backend internships
           </p>
           <h1 id="hero-name">
             Hanamaraddi
@@ -183,9 +183,10 @@ export default function Home() {
             judges.
           </p>
           <p>
-            I’m looking for an internship in machine learning or data analysis
-            where I can work on both the model and the tools people use to
-            understand it.
+            My latest project, <Link className="text-link" href="/projects/sprig">Sprig ↗</Link>,
+            lets learners check a program fee against its source and see which
+            skills match a job. I’m looking for an internship in applied AI,
+            machine learning or backend engineering.
           </p>
           <a className="text-link" href="#contact" data-event="contact_click">
             Have an opportunity in mind? <ArrowUpRight size={18} />
@@ -248,6 +249,17 @@ export default function Home() {
         </div>
       </section>
       <section className="section experiences">
+        <p className="eyebrow">CERTIFICATES AND TRAINING</p>
+        <div className="experience-row">
+          <span className="micro">DEC 2026</span>
+          <h3>Introduction to Large Language Models</h3>
+          <p>Google Cloud · Completed through Coursera.</p>
+        </div>
+        <div className="experience-row">
+          <span className="micro">OCT 2026</span>
+          <h3>Machine Learning</h3>
+          <p>Corizo Edutech · <a href="https://credentials.corizo.in/credential/1ecb29a1-4122-487e-8fc9-84f8aab56ae5">Verify certificate ↗</a></p>
+        </div>
         <p className="eyebrow">ADDITIONAL EXPERIENCE</p>
         <div className="experience-row">
           <span className="micro">DEC 2026</span>

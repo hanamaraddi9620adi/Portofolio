@@ -5,8 +5,8 @@ export function ProjectArt({ kind, image }: { kind: string; image?: string }) {
     return (
       <div className="project-art screenshot" aria-hidden="true">
         <Image src={image} alt="" fill sizes="(max-width: 700px) 88vw, 600px" />
-        <span className="art-label">SWINGLENS / PRODUCT WALKTHROUGH</span>
-        <span className="art-corner">WATCH THE DEMO ↗</span>
+        <span className="art-label">{kind === "sprig" ? "SPRIG / ALUMNX ASSISTANT" : "SWINGLENS / PRODUCT WALKTHROUGH"}</span>
+        <span className="art-corner">{kind === "sprig" ? "VIEW CASE STUDY" : "WATCH THE DEMO ↗"}</span>
       </div>
     );
   }

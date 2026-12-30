@@ -6,6 +6,8 @@ import styles from "./resume.module.css";
 export const metadata = { title: "Resume" };
 const file = "/resume/hanamaraddi-kanakannavar.pdf";
 const resumeSlugs = [
+  "sprig",
+  "segment-lab",
   "bangalore-house-prices",
   "satyaseal",
   "swinglens",
